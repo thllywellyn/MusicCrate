@@ -2,6 +2,7 @@
   "name": "musiccrate",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "npm@10.9.2",
   "description": "Collect, curate and create your crate with MusicCrate by Llywellyn Labs.",
   "type": "module",
   "scripts": {
@@ -41,5 +42,10 @@
     "esbuild@0.21.5": true,
     "esbuild@0.28.2": true,
     "workerd@1.20261208.1": true
+  },
+  "overrides": {
+    "cloudflare": {
+      "formdata-node": "6.0.3"
+    }
   }
 }
