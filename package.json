@@ -1,0 +1,45 @@
+{
+  "name": "musiccrate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collect, curate and create your crate with MusicCrate by Llywellyn Labs.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply musiccrate-db --local && concurrently -k -n worker,vite -c green,blue \"npm:dev:worker\" \"vite --host 127.0.0.1 --strictPort\"",
+    "dev:worker": "wrangler dev --local --host 127.0.0.1 --port 8787",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false",
+    "typecheck:worker": "tsc -p tsconfig.worker.json --pretty false",
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply musiccrate-db --local"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.7",
+    "lucide-react": "^0.468.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "@types/node": "^22.10.5",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^10.1.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8",
+    "wrangler": "^4.173.1"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.21.5": true,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261208.1": true
+  }
+}

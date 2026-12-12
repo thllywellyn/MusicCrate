@@ -1,0 +1,5 @@
+# Copy to .dev.vars and fill only the providers you want to enable.
+# Keep .dev.vars local; do not commit real credentials.
+SPOTIFY_CLIENT_ID=
+SPOTIFY_CLIENT_SECRET=
+YOUTUBE_API_KEY=
