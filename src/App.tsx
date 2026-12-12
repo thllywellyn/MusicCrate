@@ -45,7 +45,7 @@ function App() {
 function LandingPage() {
   return <div className="landing-shell">
     <header className="landing-header">
-      <a className="landing-brand" href="/" aria-label="MusicCrate home"><span className="brand-mark"><Music2 size={21} /></span><span>MusicCrate</span></a>
+      <a className="landing-brand" href="/" aria-label="MusicCrate home"><img className="brand-logo" src="/favicon.svg" alt="" /><span>MusicCrate</span></a>
       <a className="github-link" href="https://github.com/thllywellyn/MusicCrate" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github size={24} /></a>
     </header>
     <main className="landing-main">
@@ -55,7 +55,7 @@ function LandingPage() {
         <p>Gather tracks, organize collections, and get your next set ready.</p>
         <a className="button button-primary" href="/overview">Open MusicCrate <ArrowUpRight size={19} /></a>
       </div>
-      <div className="landing-mark" aria-hidden="true"><Music2 strokeWidth={1} /></div>
+      <div className="landing-mark" aria-hidden="true"><img src="/favicon.svg" alt="" /></div>
     </main>
     <footer className="landing-footer"><span>MusicCrate</span><span>by Llywellyn Labs</span></footer>
   </div>;
@@ -287,7 +287,7 @@ function Sidebar({ activeView, navigate, mobileNav, closeMobile, apiAvailable, a
   return <>
     {mobileNav && <button className="mobile-backdrop" onClick={closeMobile} aria-label="Close navigation" />}
     <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`}>
-      <div className="brand-lockup"><div className="brand-mark"><Music2 size={19} /></div><div><div className="brand-name">MusicCrate</div><div className="brand-byline">by Llywellyn Labs</div></div><button className="icon-button sidebar-close" onClick={closeMobile} aria-label="Close navigation"><X size={18} /></button></div>
+      <div className="brand-lockup"><div className="brand-mark"><img src="/favicon.svg" alt="" /></div><div><div className="brand-name">MusicCrate</div><div className="brand-byline">by Llywellyn Labs</div></div><button className="icon-button sidebar-close" onClick={closeMobile} aria-label="Close navigation"><X size={18} /></button></div>
       <div className="workspace-switcher"><div className="workspace-art"><Music2 size={16} /></div><div><span>Current workspace</span><strong>{apiUser?.displayName ?? 'Local workspace'}</strong></div></div>
       <div className="nav-label">Workspace</div>
       <nav>{navItems.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-item ${activeView === id ? 'active' : ''}`} onClick={() => navigate(id)}><Icon size={17} /><span>{label}</span></button>)}</nav>
@@ -628,7 +628,7 @@ function PublicCollectionPage({ slug }: { slug: string }) {
   );
 }
 
-function PublicBrand() { return <header className="public-header"><a href="/" className="brand-lockup"><div className="brand-mark"><Music2 size={19} /></div><div><div className="brand-name">MusicCrate</div><div className="brand-byline">by Llywellyn Labs</div></div></a><span className="public-tagline">Collect. Curate. Create your crate.</span></header>; }
+function PublicBrand() { return <header className="public-header"><a href="/" className="brand-lockup"><div className="brand-mark"><img src="/favicon.svg" alt="" /></div><div><div className="brand-name">MusicCrate</div><div className="brand-byline">by Llywellyn Labs</div></div></a><span className="public-tagline">Collect. Curate. Create your crate.</span></header>; }
 function PublicFooter() { return <footer className="public-footer"><span>MusicCrate by Llywellyn Labs</span><span>Built for shared listening.</span></footer>; }
 
 function PageHeader({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: ReactNode }) { return <div className="page-header"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div>{action && <div className="page-header-action">{action}</div>}</div>; }

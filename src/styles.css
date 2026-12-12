@@ -71,6 +71,8 @@ a { color: inherit; text-decoration: none; }
 .sidebar { width: 246px; flex: 0 0 246px; min-height: 100vh; padding: 26px 14px 18px; border-right: 1px solid #252b27; display: flex; flex-direction: column; background: rgba(16,18,17,.78); }
 .brand-lockup { display: flex; align-items: center; gap: 11px; padding: 0 11px; }
 .brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #101211; background: var(--lime); box-shadow: 0 0 22px rgba(229,255,101,.2); }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.brand-logo { width: 42px; height: 42px; object-fit: contain; }
 .brand-name { font: 600 17px 'Space Grotesk', sans-serif; letter-spacing: -.04em; }
 .brand-byline { color: var(--faint); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
 .sidebar-close, .mobile-menu { display: none; }
@@ -401,7 +403,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .landing-copy p { max-width: 620px; margin: 0 0 34px; color: #ccc; font-size: clamp(18px, 2vw, 22px); line-height: 1.6; }
 .landing-copy .button { min-height: 58px; padding-inline: 24px; font-size: 16px; }
 .landing-mark { width: 280px; height: 280px; display: grid; place-items: center; justify-self: center; border: 1px solid #555; border-radius: 50%; color: #fff; }
-.landing-mark svg { width: 150px; height: 150px; }
+.landing-mark img { width: 150px; height: 150px; object-fit: contain; }
 .landing-footer { width: 100%; max-width: 1500px; display: flex; justify-content: space-between; gap: 16px; padding: 24px 48px; color: #aaa; border-top: 1px solid #333; font-size: 13px; }
 
 @media (max-width: 900px) {
@@ -413,7 +415,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .landing-main { grid-template-columns: 1fr 220px; width: min(100% - 60px, 760px); padding: 4vh 0 6vh; }
   .landing-copy h1 { font-size: clamp(50px, 7vw, 68px); }
   .landing-mark { width: 210px; height: 210px; }
-  .landing-mark svg { width: 110px; height: 110px; }
+  .landing-mark img { width: 110px; height: 110px; }
 }
 @media (max-width: 640px) {
   .sidebar { width: min(86vw, 320px); }
@@ -454,7 +456,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .landing-copy h1 { font-size: clamp(48px, 14vw, 72px); }
   .landing-copy p { font-size: 18px; }
   .landing-mark { width: 140px; height: 140px; justify-self: start; }
-  .landing-mark svg { width: 70px; height: 70px; }
+  .landing-mark img { width: 70px; height: 70px; }
   .landing-footer { padding: 20px 18px; font-size: 12px; }
   .app-footer { padding: 18px 16px 24px; }
 }
@@ -524,7 +526,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .landing-header { padding: 18px 32px; }
 .landing-main { padding: 4vh 0 6vh; gap: 30px; }
 .landing-mark { width: 220px; height: 220px; }
-.landing-mark svg { width: 112px; height: 112px; }
+.landing-mark img { width: 112px; height: 112px; }
 .landing-footer { padding: 16px 32px; }
 .empty-state { min-height: 115px; padding: 18px 12px; }
 
@@ -559,5 +561,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .landing-main { width: calc(100% - 28px); gap: 26px; padding-block: 6vh; }
   .landing-footer { padding: 14px; }
   .landing-mark { width: 112px; height: 112px; }
-  .landing-mark svg { width: 56px; height: 56px; }
+  .landing-mark img { width: 56px; height: 56px; }
 }

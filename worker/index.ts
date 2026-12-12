@@ -24,6 +24,7 @@ const musicMetadataSchema = z.object({ title: z.string().trim().min(1).max(200),
 const trackYoutubeSourceSchema = z.object({ sourceUrl: z.string().url().max(2000) });
 const trackMetadataSchema = z.object({ genre: z.string().max(80).nullable(), bpm: z.number().int().min(0).max(300).nullable(), musicalKey: z.string().max(30).nullable() });
 
+const PASSWORD_ITERATIONS = 100_000;
 const json = (data: unknown, status = 200, headers: HeadersInit = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 const now = () => new Date().toISOString();
 const id = (prefix: string) => `${prefix}_${crypto.randomUUID().replaceAll('-', '')}`;
@@ -34,8 +35,8 @@ function parseCookies(request: Request) { return Object.fromEntries((request.hea
 async function digest(value: string) { const data = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)); return toBase64(new Uint8Array(data)); }
 function toBase64(bytes: Uint8Array) { let binary = ''; for (const byte of bytes) binary += String.fromCharCode(byte); return btoa(binary); }
 function fromBase64(value: string) { const binary = atob(value); return Uint8Array.from(binary, (character) => character.charCodeAt(0)); }
-async function hashPassword(password: string) { const salt = crypto.getRandomValues(new Uint8Array(16)); const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, key, 256); return `pbkdf2$120000$${toBase64(salt)}$${toBase64(new Uint8Array(bits))}`; }
-async function verifyPassword(password: string, stored: string) { const [, iterations, saltText, hashText] = stored.split('$'); if (!iterations || !saltText || !hashText) return false; const salt = fromBase64(saltText); const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: Number(iterations), hash: 'SHA-256' }, key, 256); return toBase64(new Uint8Array(bits)) === hashText; }
+async function hashPassword(password: string) { const salt = crypto.getRandomValues(new Uint8Array(16)); const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: PASSWORD_ITERATIONS, hash: 'SHA-256' }, key, 256); return `pbkdf2$${PASSWORD_ITERATIONS}$${toBase64(salt)}$${toBase64(new Uint8Array(bits))}`; }
+async function verifyPassword(password: string, stored: string) { const [, iterations, saltText, hashText] = stored.split('$'); const iterationCount = Number(iterations); if (!Number.isSafeInteger(iterationCount) || iterationCount < 1 || iterationCount > PASSWORD_ITERATIONS || !saltText || !hashText) return false; const salt = fromBase64(saltText); const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: iterationCount, hash: 'SHA-256' }, key, 256); return toBase64(new Uint8Array(bits)) === hashText; }
 async function body<T>(request: Request, schema: z.ZodSchema<T>) { const parsed = schema.safeParse(await request.json().catch(() => null)); if (!parsed.success) throw new HttpError(400, 'Invalid request', parsed.error.flatten()); return parsed.data; }
 class HttpError extends Error { constructor(public status: number, message: string, public details?: unknown) { super(message); } }
 

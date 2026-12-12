@@ -1,70 +1,214 @@
-# MusicCrate by Llywellyn Labs
+<div align="center">
+  <img src="./public/musiccrate-logo.png" alt="MusicCrate" width="720">
 
-Collect. Curate. Create your crate.
+  <p><strong>Collect. Curate. Create your crate.</strong></p>
 
-MusicCrate is an open-source collection and DJ crate preparation platform. It helps event organisers, DJs and communities collect track picks through one shareable link or QR code, view tracks by collection, add them directly to crates, and export references for DJ software.
+  <p>
+    A collaborative music collection and DJ crate preparation platform
+    for events, communities, and selectors.
+  </p>
+</div>
 
-MusicCrate does not stream, download, rehost or redistribute copyrighted audio.
+---
 
-## Run locally
+## What MusicCrate does
+
+MusicCrate turns a shareable collection link into a practical track workflow:
+
+- **Collect** track suggestions through public or unlisted pages
+- **Curate** submissions in collections and the shared music library
+- **Prepare** ordered DJ crates with searchable metadata
+- **Export** crate references as CSV or M3U
+- **Collaborate** through collection rooms backed by Durable Objects
+
+MusicCrate handles metadata and reference links only. It does not stream,
+download, rehost, or redistribute copyrighted audio.
+
+---
+
+## Highlights
+
+| Feature | Description |
+| --- | --- |
+| Public collections | Accept track suggestions through a link or QR code |
+| Music library | Centralise track details, sources, artwork, genre, BPM, and key |
+| DJ crates | Build ordered crates and add or remove tracks |
+| Provider search | Resolve metadata and links from iTunes, Apple Music, Spotify, YouTube, and Deezer |
+| Exports | Generate CSV or M3U crate references |
+| Collaboration | Use real-time collection rooms for shared workspace updates |
+| Cloud storage | Persist workspace data in Cloudflare D1 and Durable Objects |
+
+---
+
+## Preview
+
+<div align="center">
+  <img src="./public/llywellyn-labs-white.png" alt="Llywellyn Labs" width="420">
+</div>
+
+---
+
+## Built with
+
+<div align="center">
+
+React · TypeScript · Vite · Cloudflare Workers · D1 · Durable Objects · Zod · Vitest
+
+</div>
+
+---
+
+## Quick start
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+- A Cloudflare account for deployment
+
+### Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-`npm run dev` applies local D1 migrations, starts the Cloudflare Worker API on port `8787`, and starts Vite on port `5173`. Open `http://localhost:5173`, then create an administrator account from the workspace. Collections, tracks and crates persist in the local D1 database. No sample content is preloaded.
+This starts:
 
-The Worker can also be started separately with `npm run dev:worker`; run `npm run db:migrate` when starting it independently for the first time.
+- the Vite app at `http://127.0.0.1:5173`
+- the Worker API at `http://127.0.0.1:8787`
+- the local D1 database with all migrations applied
 
-To enable provider search and link resolution locally, copy `.dev.vars.example` to `.dev.vars` and fill in the credentials for the providers you use: Spotify uses `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`; YouTube uses `YOUTUBE_API_KEY`. Public iTunes catalog search and Apple Music link lookup need no Apple device, account, or developer key. Restart `npm run dev` after changing credentials. Credentials are read by the Worker only; do not add them to Vite-prefixed variables or commit `.dev.vars`.
+Create an administrator account in the app before creating collections or
+crates. No sample content is loaded.
 
-The core workflow is:
+To run the Worker separately:
 
-1. Create a collection from Overview or Collections.
-2. Open its public page or download its QR code.
-3. Add a track directly to the collection as a contributor.
-4. Open a collection to view its tracks.
-5. Create a crate from all tracks in that collection, or add tracks to an existing crate.
-6. Export CSV or M3U references.
+```bash
+npm run dev:worker
+npm run db:migrate
+```
 
-Deleting a collection removes its tracks from that collection. A track stays in the shared library when another collection still contains it; otherwise it is removed, including from crates. Deleting a crate removes only that crate and its track list; library tracks remain.
+---
 
-## Cloudflare deployment
+## Core workflow
 
-1. Create a D1 database named `musiccrate-db` and replace `database_id` in `wrangler.jsonc`.
-2. Apply the schema with `npx wrangler d1 migrations apply musiccrate-db --remote`.
-3. Add provider credentials as Worker secrets when integrations are enabled; never expose them to the browser.
-4. The Worker custom domain is `https://crate.sana.codes`; keep the `sana.codes` zone active in the same Cloudflare account.
-5. To connect automatic deployments, open the Worker’s **Settings > Builds** in Cloudflare and connect [thllywellyn/MusicCrate](https://github.com/thllywellyn/MusicCrate). Set the production branch to `main`, the root directory to the repository root, and the build command to `npm run build`; the deploy command can remain `npx wrangler deploy`.
-6. Build and deploy manually with `npm run deploy`.
+1. Create a collection.
+2. Share the public collection page or download its QR code.
+3. Contributors submit tracks.
+4. Review tracks and organise them in the music library.
+5. Create a crate from a collection or add tracks to an existing crate.
+6. Export a CSV or M3U reference list for DJ software.
 
-The initial Durable Object migration creates `MusicCrateRoom` with SQLite storage, which is required for new Durable Object namespaces on Cloudflare's Free plan. Do not edit a migration tag after it has been applied; use a new migration tag for subsequent class changes.
+Deleting a collection removes its collection associations. Tracks continue to
+exist in the library while another collection still uses them. Deleting a crate
+removes the crate and its track order without deleting library tracks.
 
-The Worker exposes versioned endpoints under `/api/v1`. Durable Objects provide collection-scoped WebSocket rooms, with writes remaining durable if a socket disconnects. Set `VITE_WORKER_PROXY_TARGET` if your local Worker runs on a different address.
+---
 
 ## Provider integrations
 
-The public iTunes catalog provides no-key search, genre, album, artwork, duration, and explicitness data, and resolves Apple Music links without an Apple developer account. Spotify search and track-link resolution require client credentials; Spotify audio analysis is best-effort and may be unavailable, so BPM and key can be edited in the Music Library. YouTube search and link resolution require an API key. Collection-to-crate creation automatically searches for high-confidence YouTube Music links and uses them as track sources; adding a track to an existing crate does the same. In the Music Library, you can preview candidates and choose a link manually, or open YouTube Music search if the API key is unavailable. Deezer track links can provide duration and sometimes BPM/ISRC, with album genre when available. Missing BPM/key values are never guessed. Genre, BPM, and key are included in CSV and M3U crate exports.
+| Provider | Configuration |
+| --- | --- |
+| iTunes / Apple Music | No API key required |
+| Spotify | `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` |
+| YouTube | `YOUTUBE_API_KEY` |
+| Deezer | Used for public track metadata where available |
 
-## Project layout
+Copy `.dev.vars.example` to `.dev.vars` for local provider credentials:
 
-```text
-src/                 React dashboard, public contributor flow and reusable UI
-worker/              Cloudflare Worker API and Durable Object room
-migrations/          D1 SQL migrations
-tests/               Vitest coverage for core domain utilities
+```bash
+cp .dev.vars.example .dev.vars
 ```
 
-## Security notes
+On Windows, create the file by copying `.dev.vars.example` as `.dev.vars`.
+Credentials are read by the Worker only and must never be committed or exposed
+to browser environment variables.
 
-- Administrator passwords are hashed with PBKDF2 on the Worker.
-- Sessions use HTTP-only, Secure, SameSite cookies and hashed session identifiers in D1.
-- Private API routes enforce ownership checks.
-- Public inputs are validated with Zod.
-- Provider credentials belong in Cloudflare secrets.
-- Streaming audio and copyrighted downloads are intentionally out of scope.
+Restart the development server after changing `.dev.vars`.
+
+Provider behaviour:
+
+- iTunes search and Apple Music link resolution require no credentials
+- Spotify audio analysis is optional; missing BPM or key values remain editable
+- YouTube lookup requires an API key
+- Deezer may provide duration, BPM, ISRC, or genre when available
+- Missing BPM and key values are never guessed
+- Genre, BPM, and key are included in supported exports
+
+---
+
+## Cloudflare deployment
+
+Before deploying, replace project-specific resource names and identifiers in
+`wrangler.jsonc` with values from the target Cloudflare account.
+
+```bash
+# Create and migrate the D1 database
+npx wrangler d1 create musiccrate-db
+npx wrangler d1 migrations apply musiccrate-db --remote
+
+# Store optional provider credentials
+npx wrangler secret put SPOTIFY_CLIENT_ID
+npx wrangler secret put SPOTIFY_CLIENT_SECRET
+npx wrangler secret put YOUTUBE_API_KEY
+
+# Build and deploy
+npm run deploy
+```
+
+Configure the production route and Durable Object bindings in `wrangler.jsonc`
+before deploying. The initial migration creates `MusicCrateRoom` with SQLite
+storage for Durable Objects.
+
+Set `VITE_WORKER_PROXY_TARGET` when the local Worker uses an address other than
+`http://127.0.0.1:8787`.
+
+---
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Apply local migrations and start the frontend and Worker |
+| `npm run dev:worker` | Start the local Worker only |
+| `npm run db:migrate` | Apply local D1 migrations |
+| `npm run build` | Type-check and build the app |
+| `npm run preview` | Preview the production build |
+| `npm run typecheck` | Type-check the React app |
+| `npm run typecheck:worker` | Type-check the Worker |
+| `npm run test` | Run the Vitest suite |
+| `npm run deploy` | Build and deploy with Wrangler |
+
+---
+
+## Project structure
+
+```text
+public/              Brand artwork and app icons
+src/                 React application and reusable UI
+worker/              Worker API and Durable Object implementation
+migrations/          D1 database migrations
+tests/               Vitest tests
+```
+
+The Worker exposes versioned endpoints under `/api/v1`. Collection rooms use
+Durable Objects over WebSockets.
+
+---
+
+## Security
+
+- Administrator passwords are hashed with PBKDF2
+- Sessions use HTTP-only, Secure, SameSite cookies
+- Session identifiers are hashed before D1 storage
+- Private API routes enforce ownership checks
+- Public inputs are validated with Zod
+- Provider credentials belong in Worker secrets
+- Streaming and copyrighted file downloads are out of scope
+
+---
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).
