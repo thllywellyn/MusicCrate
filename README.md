@@ -35,7 +35,9 @@ Deleting a collection removes its tracks from that collection. A track stays in 
 1. Create a D1 database named `musiccrate-db` and replace `database_id` in `wrangler.jsonc`.
 2. Apply the schema with `npx wrangler d1 migrations apply musiccrate-db --remote`.
 3. Add provider credentials as Worker secrets when integrations are enabled; never expose them to the browser.
-4. Build and deploy with `npm run deploy`.
+4. The Worker custom domain is `https://crate.sana.codes`; keep the `sana.codes` zone active in the same Cloudflare account.
+5. To connect automatic deployments, open the Worker’s **Settings > Builds** in Cloudflare and connect [thllywellyn/MusicCrate](https://github.com/thllywellyn/MusicCrate). Set the production branch to `main`, the root directory to the repository root, and the build command to `npm run build`; the deploy command can remain `npx wrangler deploy`.
+6. Build and deploy manually with `npm run deploy`.
 
 The initial Durable Object migration creates `MusicCrateRoom` with SQLite storage, which is required for new Durable Object namespaces on Cloudflare's Free plan. Do not edit a migration tag after it has been applied; use a new migration tag for subsequent class changes.
 

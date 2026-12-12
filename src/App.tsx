@@ -46,7 +46,7 @@ function LandingPage() {
   return <div className="landing-shell">
     <header className="landing-header">
       <a className="landing-brand" href="/" aria-label="MusicCrate home"><span className="brand-mark"><Music2 size={21} /></span><span>MusicCrate</span></a>
-      <a className="github-link" href="https://dummy.com" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github size={24} /></a>
+      <a className="github-link" href="https://github.com/thllywellyn/MusicCrate" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github size={24} /></a>
     </header>
     <main className="landing-main">
       <div className="landing-copy">
@@ -271,7 +271,7 @@ function AdminApp({ initialView = 'overview' }: { initialView?: View }) {
           {activeView === 'analytics' && <AnalyticsView state={state} />}
           {activeView === 'settings' && <SettingsView state={state} apiAvailable={apiAvailable} apiUser={apiUser} onConnect={() => setAuthOpen(true)} />}
         </div>
-        <footer className="app-footer"><span>MusicCrate</span><span>Built by Llywellyn Labs</span><a href="https://dummy.com" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github size={20} /></a></footer>
+        <footer className="app-footer"><span>MusicCrate</span><span>Built by Llywellyn Labs</span><a href="https://github.com/thllywellyn/MusicCrate" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github size={20} /></a></footer>
       </main>
       {createCollectionOpen && <CreateCollectionModal onClose={() => setCreateCollectionOpen(false)} onSubmit={createCollection} />}
       {createCrateOpen && <CreateCrateModal onClose={() => setCreateCrateOpen(false)} onSubmit={createCrate} />}
